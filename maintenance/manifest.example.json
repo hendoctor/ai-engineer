@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "coverage_complete": true,
+  "destination_verified": true,
+  "baseline_matches": true,
+  "previous_result_known": true,
+  "published": [
+    {
+      "unit": "sample-gate",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "proposed": [
+    {
+      "unit": "sample-gate",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "implemented": true,
+      "material": false,
+      "rights_clear": true,
+      "checks_pass": true,
+      "boundary_changed": false
+    },
+    {
+      "unit": "sample-review",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "implemented": true,
+      "material": true,
+      "rights_clear": true,
+      "checks_pass": true,
+      "boundary_changed": false
+    }
+  ]
+}

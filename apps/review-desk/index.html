@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Review desk · AI Engineering</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <span>AI Engineering <span class="slash">/</span> Review desk</span>
+      <span class="badge">Offline simulation</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>What does the evidence support?</h1>
+    <p class="intro">Try a fictional case. Change one observation and watch the decision update.</p>
+    <nav aria-label="Exercise">
+      <button type="button" data-case="release-proof" aria-pressed="true">01 &nbsp; Release</button>
+      <button type="button" data-case="checkpoint-review" aria-pressed="false">02 &nbsp; Checkpoint</button>
+      <button type="button" data-case="draft-reply" aria-pressed="false">03 &nbsp; Reply</button>
+    </nav>
+    <noscript>Enable local JavaScript for the interactive exercises. The Markdown cards also work on their own.</noscript>
+    <div class="workspace">
+      <section class="panel">
+        <div class="section-head"><h2 id="title">Observations</h2><button type="button" id="reset">Reset</button></div>
+        <p id="context"></p>
+        <div id="controls"></div>
+      </section>
+      <section class="panel output" aria-label="Reference decision">
+        <span class="kicker">Reference decision</span>
+        <div id="announcement" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="verdict"></h2>
+          <p id="explanation"></p>
+        </div>
+        <pre id="result"></pre>
+        <h3>Try another path</h3>
+        <p id="challenge"></p>
+      </section>
+    </div>
+    <details>
+      <summary>Compare the input with the Python example</summary>
+      <p>From the project root, run the command below. Paste this simulated JSON, then signal end of input with Ctrl+D on a new line, or Ctrl+Z then Enter on Windows.</p>
+      <pre id="command"></pre>
+      <pre id="data"></pre>
+    </details>
+    <footer>Fictional inputs only. Nothing is saved, published or sent. Refresh to start over.</footer>
+  </main>
+</body>
+</html>

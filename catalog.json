@@ -1,0 +1,402 @@
+[
+  {
+    "id": "draft-reply",
+    "title": "Draft a reply only when one is owed",
+    "category": "Messages and writing",
+    "origin": "Configured",
+    "trigger": "On verified arrival, or poll every 90 minutes from 07:20 UTC",
+    "agent": "correspondence",
+    "skill": "reply-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "interval",
+      "at": "07:20",
+      "minutes": 90,
+      "alternative_event": "verified-arrival"
+    }
+  },
+  {
+    "id": "request-gate",
+    "title": "Check a request before it enters a queue",
+    "category": "Messages and writing",
+    "origin": "Configured",
+    "trigger": "On a request event, with a 30-minute review window measured in UTC",
+    "agent": "correspondence",
+    "skill": "evidence-triage",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "request",
+      "window_minutes": 30
+    }
+  },
+  {
+    "id": "reply-watch",
+    "title": "Watch for a substantive answer",
+    "category": "Messages and writing",
+    "origin": "Configured",
+    "trigger": "On a matching reply, with a cutoff seven days after opening in UTC",
+    "agent": "correspondence",
+    "skill": "decision-research",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "matching-reply",
+      "window_minutes": 10080
+    }
+  },
+  {
+    "id": "post-review",
+    "title": "Turn an approved observation into a post preview",
+    "category": "Messages and writing",
+    "origin": "Practice",
+    "trigger": "On an editorial review request, using UTC for version timestamps",
+    "agent": "correspondence",
+    "skill": "audience-edit",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "editorial-review"
+    }
+  },
+  {
+    "id": "option-compare",
+    "title": "Compare responses on the same basis",
+    "category": "Messages and writing",
+    "origin": "Finished",
+    "trigger": "Daily at 12:20 UTC for three runs, then stop",
+    "agent": "correspondence",
+    "skill": "decision-research",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "12:20",
+      "days": "1234567",
+      "max_runs": 3
+    }
+  },
+  {
+    "id": "repo-intake",
+    "title": "Verify a repository before onboarding it",
+    "category": "Engineering and activity",
+    "origin": "Recorded",
+    "trigger": "On a proposed addition, or Tuesday at 09:40 UTC",
+    "agent": "maintainer",
+    "skill": "change-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "09:40",
+      "days": "2",
+      "alternative_event": "proposed-addition"
+    }
+  },
+  {
+    "id": "maintenance-pass",
+    "title": "Triage one reproducible defect at a time",
+    "category": "Engineering and activity",
+    "origin": "Recorded",
+    "trigger": "Weekdays at 10:10 UTC, with one active implementation slot",
+    "agent": "maintainer",
+    "skill": "change-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "10:10",
+      "days": "12345",
+      "prerequisite": "slot-free"
+    }
+  },
+  {
+    "id": "ci-rollup",
+    "title": "Summarize continuous integration without stale passes",
+    "category": "Engineering and activity",
+    "origin": "Paused",
+    "trigger": "After a run, or nightly at 22:35 UTC",
+    "agent": "maintainer",
+    "skill": "change-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "22:35",
+      "days": "1234567",
+      "alternative_event": "run-finished"
+    }
+  },
+  {
+    "id": "dependency-drift",
+    "title": "Separate installed versions from proposed upgrades",
+    "category": "Engineering and activity",
+    "origin": "Paused",
+    "trigger": "Wednesday at 13:25 UTC",
+    "agent": "maintainer",
+    "skill": "change-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "13:25",
+      "days": "3"
+    }
+  },
+  {
+    "id": "pr-digest",
+    "title": "Count changes once across repeated updates",
+    "category": "Engineering and activity",
+    "origin": "Paused",
+    "trigger": "Thursday at 16:10 UTC for the preceding seven days",
+    "agent": "maintainer",
+    "skill": "evidence-triage",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "16:10",
+      "days": "4",
+      "lookback_days": 7
+    }
+  },
+  {
+    "id": "activity-proof",
+    "title": "Check what an activity board actually proves",
+    "category": "Engineering and activity",
+    "origin": "Recorded",
+    "trigger": "Daily at 08:35 UTC after the reporting window closes",
+    "agent": "maintainer",
+    "skill": "evidence-triage",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "08:35",
+      "days": "1234567",
+      "prerequisite": "window-closed"
+    }
+  },
+  {
+    "id": "launch-brief",
+    "title": "Define a website preview that can be checked",
+    "category": "Apps and releases",
+    "origin": "Practice",
+    "trigger": "When a brief changes, before the next preview build in UTC",
+    "agent": "release",
+    "skill": "handoff-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "brief-changed"
+    }
+  },
+  {
+    "id": "qa-gate",
+    "title": "Tie acceptance tests to one revision",
+    "category": "Apps and releases",
+    "origin": "Recorded",
+    "trigger": "After each candidate build, with test timestamps in UTC",
+    "agent": "release",
+    "skill": "release-verification",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "candidate-built"
+    }
+  },
+  {
+    "id": "release-proof",
+    "title": "Trace a change from review to a working feature",
+    "category": "Apps and releases",
+    "origin": "Configured",
+    "trigger": "One read-only check after a release request, using UTC for the cutoff",
+    "agent": "release",
+    "skill": "release-verification",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "release-request",
+      "max_runs": 1
+    }
+  },
+  {
+    "id": "domain-proof",
+    "title": "Separate domain approval from an available site",
+    "category": "Apps and releases",
+    "origin": "Finished",
+    "trigger": "One follow-up 45 minutes after an approved setup, using UTC",
+    "agent": "release",
+    "skill": "release-verification",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "approved-setup",
+      "delay_minutes": 45,
+      "max_runs": 1
+    }
+  },
+  {
+    "id": "handoff-drill",
+    "title": "Rehearse an app handoff with a second operator",
+    "category": "Apps and releases",
+    "origin": "Practice",
+    "trigger": "Before sign-off, with the rehearsal window recorded in UTC",
+    "agent": "release",
+    "skill": "handoff-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "event",
+      "event": "pre-signoff"
+    }
+  },
+  {
+    "id": "handoff-watch",
+    "title": "Check a delegated result once",
+    "category": "Apps and releases",
+    "origin": "Configured",
+    "trigger": "One follow-up at 14:15 UTC on the selected example day",
+    "agent": "operator",
+    "skill": "evidence-triage",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "14:15",
+      "days": "1234567",
+      "max_runs": 1
+    }
+  },
+  {
+    "id": "knowledge-update",
+    "title": "Update a fact without erasing its history",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "Daily at 08:05 UTC with a frozen source cutoff",
+    "agent": "curator",
+    "skill": "source-reconciliation",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "08:05",
+      "days": "1234567"
+    }
+  },
+  {
+    "id": "checkpoint-review",
+    "title": "Advance a checkpoint only across verified work",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "After each batch, with an example daily reconciliation at 09:05 UTC",
+    "agent": "curator",
+    "skill": "source-reconciliation",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "09:05",
+      "days": "1234567",
+      "alternative_event": "batch-complete"
+    }
+  },
+  {
+    "id": "note-snapshot",
+    "title": "Prepare one dated note when something changes",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "Daily at 11:45 UTC after source reconciliation",
+    "agent": "curator",
+    "skill": "source-reconciliation",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "11:45",
+      "days": "1234567",
+      "prerequisite": "source-reconciled"
+    }
+  },
+  {
+    "id": "field-refresh",
+    "title": "Refresh a record without overwriting human edits",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "Daily at 15:35 UTC after a source export is complete",
+    "agent": "curator",
+    "skill": "source-reconciliation",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "15:35",
+      "days": "1234567",
+      "prerequisite": "source-export-complete"
+    }
+  },
+  {
+    "id": "weekly-review",
+    "title": "Write a weekly review from outcomes",
+    "category": "Knowledge and planning",
+    "origin": "Practice",
+    "trigger": "Friday at 15:20 UTC for the week ending at that cutoff",
+    "agent": "operator",
+    "skill": "operating-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "15:20",
+      "days": "5"
+    }
+  },
+  {
+    "id": "priority-list",
+    "title": "Choose up to three open priorities",
+    "category": "Knowledge and planning",
+    "origin": "Configured",
+    "trigger": "Monday at 08:25 UTC for a weekly planning session",
+    "agent": "operator",
+    "skill": "operating-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "08:25",
+      "days": "1"
+    }
+  },
+  {
+    "id": "discovery-brief",
+    "title": "Turn new findings into a decision test",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "Wednesday at 11:15 UTC or on a research review request",
+    "agent": "operator",
+    "skill": "decision-research",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "11:15",
+      "days": "3",
+      "alternative_event": "research-request"
+    }
+  },
+  {
+    "id": "supply-plan",
+    "title": "Estimate supplies from confirmed stock",
+    "category": "Knowledge and planning",
+    "origin": "Configured",
+    "trigger": "Weekly on Tuesday at 17:25 UTC after a plan is selected",
+    "agent": "operator",
+    "skill": "operating-review",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "17:25",
+      "days": "2",
+      "prerequisite": "plan-selected"
+    }
+  },
+  {
+    "id": "opportunity-review",
+    "title": "Review promising opportunities without outreach",
+    "category": "Knowledge and planning",
+    "origin": "Recorded",
+    "trigger": "Thursday at 14:40 UTC for a weekly review",
+    "agent": "operator",
+    "skill": "decision-research",
+    "example_schedule": {
+      "zone": "UTC",
+      "kind": "calendar",
+      "at": "14:40",
+      "days": "4"
+    }
+  }
+]
